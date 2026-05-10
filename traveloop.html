@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traveloop - Personalized Travel Planner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <div id="app" class="min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-blue-600 text-white p-4 flex justify-between items-center shadow-lg">
+      <h1 class="text-2xl font-bold">Traveloop ✈️</h1>
+      <div>
+        <button onclick="showSection('dashboard')" class="mx-2 hover:text-yellow-300">Dashboard</button>
+        <button onclick="showSection('createTrip')" class="mx-2 hover:text-yellow-300">Create Trip</button>
+        <button onclick="showSection('myTrips')" class="mx-2 hover:text-yellow-300">My Trips</button>
+        <button onclick="showSection('budget')" class="mx-2 hover:text-yellow-300">Budget</button>
+        <button onclick="showSection('packing')" class="mx-2 hover:text-yellow-300">Packing</button>
+        <button onclick="showSection('journal')" class="mx-2 hover:text-yellow-300">Journal</button>
+      </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section id="login" class="p-10 flex justify-center items-center">
+      <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md">
+        <h2 class="text-3xl font-bold text-center mb-6">Login to Traveloop</h2>
+        <input id="email" type="email" placeholder="Email" class="w-full p-3 border rounded-lg mb-4" />
+        <input id="password" type="password" placeholder="Password" class="w-full p-3 border rounded-lg mb-4" />
+        <button onclick="login()" class="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700">Login</button>
+        <p class="text-center mt-4 text-gray-600">Demo Login Only</p>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="hidden p-8">
+      <h2 class="text-3xl font-bold mb-6">Welcome to Traveloop 🌍</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <div class="bg-white p-6 rounded-2xl shadow-lg">
+          <h3 class="text-xl font-bold mb-2">Upcoming Trips</h3>
+          <p id="tripCount" class="text-gray-600">0 Trips Planned</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-lg">
+          <h3 class="text-xl font-bold mb-2">Popular Cities</h3>
+          <ul class="list-disc ml-5 text-gray-600">
+            <li>Paris</li>
+            <li>Tokyo</li>
+            <li>Dubai</li>
+            <li>Singapore</li>
+          </ul>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-lg">
+          <h3 class="text-xl font-bold mb-2">Quick Actions</h3>
+          <button onclick="showSection('createTrip')" class="bg-blue-600 text-white px-4 py-2 rounded-lg">Plan New Trip</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Create Trip -->
+    <section id="createTrip" class="hidden p-8">
+      <div class="bg-white p-8 rounded-2xl shadow-lg max-w-3xl mx-auto">
+        <h2 class="text-3xl font-bold mb-6">Create New Trip</h2>
+
+        <input id="tripName" type="text" placeholder="Trip Name" class="w-full p-3 border rounded-lg mb-4" />
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <input id="startDate" type="date" class="p-3 border rounded-lg" />
+          <input id="endDate" type="date" class="p-3 border rounded-lg" />
+        </div>
+
+        <textarea id="tripDescription" placeholder="Trip Description" class="w-full p-3 border rounded-lg mb-4"></textarea>
+
+        <input id="city" type="text" placeholder="Destination City" class="w-full p-3 border rounded-lg mb-4" />
+
+        <input id="budgetAmount" type="number" placeholder="Estimated Budget" class="w-full p-3 border rounded-lg mb-4" />
+
+        <button onclick="addTrip()" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+          Save Trip
+        </button>
+      </div>
+    </section>
+
+    <!-- My Trips -->
+    <section id="myTrips" class="hidden p-8">
+      <h2 class="text-3xl font-bold mb-6">My Trips</h2>
+      <div id="tripContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Budget -->
+    <section id="budget" class="hidden p-8">
+      <div class="bg-white p-8 rounded-2xl shadow-lg">
+        <h2 class="text-3xl font-bold mb-6">Trip Budget Overview 💰</h2>
+
+        <div id="budgetList" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- Packing Checklist -->
+    <section id="packing" class="hidden p-8">
+      <div class="bg-white p-8 rounded-2xl shadow-lg max-w-2xl mx-auto">
+        <h2 class="text-3xl font-bold mb-6">Packing Checklist 🎒</h2>
+
+        <div class="flex gap-3 mb-4">
+          <input id="packingItem" type="text" placeholder="Add Item" class="flex-1 p-3 border rounded-lg" />
+          <button onclick="addPackingItem()" class="bg-blue-600 text-white px-4 rounded-lg">Add</button>
+        </div>
+
+        <ul id="packingList" class="space-y-2"></ul>
+      </div>
+    </section>
+
+    <!-- Journal -->
+    <section id="journal" class="hidden p-8">
+      <div class="bg-white p-8 rounded-2xl shadow-lg max-w-3xl mx-auto">
+        <h2 class="text-3xl font-bold mb-6">Travel Journal 📝</h2>
+
+        <textarea id="journalText" placeholder="Write your travel notes here..." class="w-full p-4 border rounded-lg h-40"></textarea>
+
+        <button onclick="saveJournal()" class="mt-4 bg-green-600 text-white px-6 py-3 rounded-lg">
+          Save Note
+        </button>
+
+        <div id="journalEntries" class="mt-6 space-y-4"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+
+    let trips = JSON.parse(localStorage.getItem('trips')) || [];
+    let packingItems = JSON.parse(localStorage.getItem('packing')) || [];
+    let journals = JSON.parse(localStorage.getItem('journals')) || [];
+
+    function login() {
+      document.getElementById('login').classList.add('hidden');
+      showSection('dashboard');
+    }
+
+    function showSection(id) {
+      const sections = ['dashboard', 'createTrip', 'myTrips', 'budget', 'packing', 'journal'];
+
+      sections.forEach(section => {
+        document.getElementById(section).classList.add('hidden');
+      });
+
+      document.getElementById(id).classList.remove('hidden');
+
+      if(id === 'myTrips') renderTrips();
+      if(id === 'budget') renderBudget();
+      if(id === 'packing') renderPacking();
+      if(id === 'journal') renderJournal();
+    }
+
+    function addTrip() {
+      const trip = {
+        name: document.getElementById('tripName').value,
+        start: document.getElementById('startDate').value,
+        end: document.getElementById('endDate').value,
+        description: document.getElementById('tripDescription').value,
+        city: document.getElementById('city').value,
+        budget: document.getElementById('budgetAmount').value
+      };
+
+      trips.push(trip);
+      localStorage.setItem('trips', JSON.stringify(trips));
+
+      alert('Trip Added Successfully!');
+
+      document.getElementById('tripName').value = '';
+      document.getElementById('startDate').value = '';
+      document.getElementById('endDate').value = '';
+      document.getElementById('tripDescription').value = '';
+      document.getElementById('city').value = '';
+      document.getElementById('budgetAmount').value = '';
+
+      updateDashboard();
+    }
+
+    function renderTrips() {
+      const container = document.getElementById('tripContainer');
+      container.innerHTML = '';
+
+      trips.forEach((trip, index) => {
+        container.innerHTML += `
+          <div class="bg-white p-6 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-bold mb-2">${trip.name}</h3>
+            <p><strong>City:</strong> ${trip.city}</p>
+            <p><strong>Dates:</strong> ${trip.start} to ${trip.end}</p>
+            <p><strong>Budget:</strong> ₹${trip.budget}</p>
+            <p class="mt-2 text-gray-600">${trip.description}</p>
+
+            <button onclick="deleteTrip(${index})" class="mt-4 bg-red-500 text-white px-4 py-2 rounded-lg">
+              Delete
+            </button>
+          </div>
+        `;
+      });
+    }
+
+    function deleteTrip(index) {
+      trips.splice(index, 1);
+      localStorage.setItem('trips', JSON.stringify(trips));
+      renderTrips();
+      updateDashboard();
+    }
+
+    function renderBudget() {
+      const budgetList = document.getElementById('budgetList');
+      budgetList.innerHTML = '';
+
+      let total = 0;
+
+      trips.forEach(trip => {
+        total += parseInt(trip.budget || 0);
+
+        budgetList.innerHTML += `
+          <div class="border p-4 rounded-lg">
+            <h3 class="text-xl font-bold">${trip.name}</h3>
+            <p>Destination: ${trip.city}</p>
+            <p>Estimated Budget: ₹${trip.budget}</p>
+          </div>
+        `;
+      });
+
+      budgetList.innerHTML += `
+        <div class="bg-green-100 p-4 rounded-lg text-2xl font-bold">
+          Total Estimated Budget: ₹${total}
+        </div>
+      `;
+    }
+
+    function addPackingItem() {
+      const item = document.getElementById('packingItem').value;
+
+      if(item.trim() === '') return;
+
+      packingItems.push(item);
+      localStorage.setItem('packing', JSON.stringify(packingItems));
+
+      document.getElementById('packingItem').value = '';
+
+      renderPacking();
+    }
+
+    function renderPacking() {
+      const list = document.getElementById('packingList');
+      list.innerHTML = '';
+
+      packingItems.forEach((item, index) => {
+        list.innerHTML += `
+          <li class="flex justify-between bg-gray-100 p-3 rounded-lg">
+            ${item}
+            <button onclick="removePackingItem(${index})" class="text-red-500">Remove</button>
+          </li>
+        `;
+      });
+    }
+
+    function removePackingItem(index) {
+      packingItems.splice(index, 1);
+      localStorage.setItem('packing', JSON.stringify(packingItems));
+      renderPacking();
+    }
+
+    function saveJournal() {
+      const text = document.getElementById('journalText').value;
+
+      if(text.trim() === '') return;
+
+      const entry = {
+        text,
+        date: new Date().toLocaleString()
+      };
+
+      journals.push(entry);
+      localStorage.setItem('journals', JSON.stringify(journals));
+
+      document.getElementById('journalText').value = '';
+
+      renderJournal();
+    }
+
+    function renderJournal() {
+      const container = document.getElementById('journalEntries');
+      container.innerHTML = '';
+
+      journals.forEach(entry => {
+        container.innerHTML += `
+          <div class="bg-gray-100 p-4 rounded-lg">
+            <p>${entry.text}</p>
+            <small class="text-gray-500">${entry.date}</small>
+          </div>
+        `;
+      });
+    }
+
+    function updateDashboard() {
+      document.getElementById('tripCount').innerText = `${trips.length} Trips Planned`;
+    }
+
+    updateDashboard();
+
+  </script>
+
+</body>
+</html>
